@@ -9,6 +9,7 @@ import datetime
 import json
 import random
 import os
+import base64
 
 #===========================================================
 ##nombre de pagina
@@ -180,70 +181,69 @@ st.markdown("""
     /* =========================================
        AJUSTES RESPONSIVOS SOLO PARA CELULAR
        ========================================= */
+    /* Encabezado en computadora */
+    .header-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        width: 100%;
+        margin-bottom: 12px;
+    }
+    .logo-izq { width: 260px; height: auto; }
+    .logo-der { width: 135px; height: auto; }
+    .header-text { text-align: center; flex: 1; }
+    .header-text h1 { margin: 0 !important; font-size: 38px !important; line-height: 1.2 !important; }
+    .header-sub { font-size: 20px; font-weight: 500; margin-top: 4px; }
+    .header-doc { font-size: 18px; font-weight: 300; margin-top: 2px; }
+
+    /* Encabezado en celular */
     @media (max-width: 768px) {
-        /* 1. Centrar los logos forzando ancho completo en el contenedor */
-        div[data-testid="stImage"],
-        div[data-testid="stImageContainer"] {
-            width: 100% !important;
-            display: flex !important;
-            justify-content: center !important;
-            margin-left: auto !important;
-            margin-right: auto !important;
+        .header-box {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
         }
-        div[data-testid="stImage"] img {
-            max-width: 180px !important;
-            height: auto !important;
-            margin-left: auto !important;
-            margin-right: auto !important;
-            display: block !important;
-        }
-
-        /* 2. Ajustar el título y nombre */
-        h1 {
-            font-size: 26px !important;
-            line-height: 1.25 !important;
-            margin-top: 6px !important;
-            margin-bottom: 6px !important;
-        }
-        h1 span {
-            font-size: 15px !important;
-        }
-
-        /* 3. Reducir margen lateral */
+        .logo-izq { width: 190px; }
+        .logo-der { width: 110px; }
+        .header-text h1 { font-size: 26px !important; }
+        .header-sub { font-size: 16px; }
+        .header-doc { font-size: 14px; }
         .block-container {
             padding-left: 1rem !important;
             padding-right: 1rem !important;
         }
-    }    
+    }  
 </style>
 """, unsafe_allow_html=True)
 
 #===========================================================
-# #configuracion de titulo y logos
+# configuracion de titulo y logos
 RUTA_BASE = os.path.dirname(__file__)
 LOGO_IZQ  = os.path.join(RUTA_BASE, "assets", "logo_tecnm.png")
 LOGO_DER  = os.path.join(RUTA_BASE, "assets", "logo_ittg.png")
 
-with st.container(border=False):
-    col_izq, col_centro, col_der = st.columns([1, 3, 1], vertical_alignment="center")
+def img_a_base64(ruta):
+    if os.path.exists(ruta):
+        with open(ruta, "rb") as f:
+            return base64.b64encode(f.read()).decode()
+    return ""
 
-    with col_izq:
-        if os.path.exists(LOGO_IZQ):
-            st.image(LOGO_IZQ, width=300)
+b64_izq = img_a_base64(LOGO_IZQ)
+b64_der = img_a_base64(LOGO_DER)
 
-    with col_centro:
-        st.markdown(
-            "<h1 style='text-align: center; margin: 0; line-height: 1.2;'>"
-            "Invernadero inteligente<br>"
-            "<span style='font-size: 20px; font-weight: 500;'>Panel de monitoreo</span><br>"
-            "<span style='font-size: 20px; font-weight: 300;'>Dr. Federico Antonio Gutiérrez Miceli</span>"
-            "</h1>",
-            unsafe_allow_html=True
-        )
-
-    with col_der:
-        if os.path.exists(LOGO_DER):
-            st.image(LOGO_DER, width=150)
+st.markdown(f"""
+<div class="header-box">
+    <img src="data:image/png;base64,{b64_izq}" class="logo-izq" alt="TecNM">
+    <div class="header-text">
+        <h1>Invernadero inteligente</h1>
+        <div class="header-sub">Panel de monitoreo</div>
+        <div class="header-doc">Dr. Federico Antonio Gutiérrez Miceli</div>
+    </div>
+    <img src="data:image/png;base64,{b64_der}" class="logo-der" alt="ITTG">
+</div>
+""", unsafe_allow_html=True)
 
 #===========================================================
 #url google sheet
