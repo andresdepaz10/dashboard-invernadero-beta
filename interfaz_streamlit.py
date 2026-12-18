@@ -176,6 +176,38 @@ st.markdown("""
         border-radius: 10px !important;
         font-weight: 600 !important;
     }
+
+    /* =========================================
+       AJUSTES RESPONSIVOS SOLO PARA CELULAR
+       ========================================= */
+    @media (max-width: 768px) {
+        /* 1. Centrar los logos y limitar su tamaño */
+        div[data-testid="stImage"] {
+            display: flex !important;
+            justify-content: center !important;
+        }
+        div[data-testid="stImage"] img {
+            max-width: 180px !important;
+            height: auto !important;
+        }
+
+        /* 2. Ajustar el título y nombre para que no se corten feo */
+        h1 {
+            font-size: 26px !important;
+            line-height: 1.25 !important;
+            margin-top: 6px !important;
+            margin-bottom: 6px !important;
+        }
+        h1 span {
+            font-size: 15px !important;
+        }
+
+        /* 3. Reducir un poco el margen lateral para aprovechar la pantalla */
+        .block-container {
+            padding-left: 1rem !important;
+            padding-right: 1rem !important;
+        }
+    }    
 </style>
 """, unsafe_allow_html=True)
 
