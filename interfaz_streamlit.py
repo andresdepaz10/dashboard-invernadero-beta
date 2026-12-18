@@ -588,7 +588,12 @@ if not df.empty:
                     height=380,
                     paper_bgcolor="rgba(0,0,0,0)"
                 )
-            st.plotly_chart(fig_mapa, use_container_width=True, config={'displayModeBar': False})
+            st.plotly_chart(
+            fig_mapa,
+            use_container_width=True,
+            config={'displayModeBar': False, 'staticPlot': True, 'scrollZoom': False}
+            )
+
 
         with col_clima:
             st.markdown("**Referencia Exterior (Open-Meteo)**")
