@@ -92,8 +92,8 @@ st.markdown("""
 
     [data-testid="stMetricLabel"],
     [data-testid="stMetricLabel"] * {
-        font-size: 20px !important;
-        font-weight: 700 !important;
+        font-size: 18px !important;
+        font-weight: 500 !important;
         color: #111111 !important;
         line-height: 1.3 !important;
     }
@@ -101,8 +101,8 @@ st.markdown("""
     [data-testid="stMetricValue"],
     [data-testid="stMetricValue"] * {
         color: #111111 !important;
-        font-weight: 400 !important;
-        font-size: 20px !important;
+        font-weight: 350 !important;
+        font-size: 18px !important;
         line-height: 1.2 !important;
     }
 
@@ -119,7 +119,7 @@ st.markdown("""
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-weight: 800;
+        font-weight: 500;
         font-size: 18px;
         margin-bottom: 6px;
         color: #111111;
@@ -131,7 +131,7 @@ st.markdown("""
         display: inline-block;
     }
     .soil-hum {
-        font-size: 21px;
+        font-size: 18px;
         font-weight: 350;
         color: #111111;
         line-height: 1.1;
@@ -150,7 +150,7 @@ st.markdown("""
     }
     .soil-cond {
         font-size: 13px;
-        font-weight: 600;
+        font-weight: 500;
         color: #1E3A2A;
     }
 
@@ -590,26 +590,26 @@ if not df.empty:
 
         g1, g2 = st.columns(2)
         with g1:
-            st.markdown("<p style='font-size: 18px; font-weight: 700; margin-bottom: 2px;'>Temperatura ambiente (°C)</p>", unsafe_allow_html=True)
+            st.markdown("<p style='font-size: 18px; font-weight: 500; margin-bottom: 2px;'>Temperatura ambiente (°C)</p>", unsafe_allow_html=True)
             st.plotly_chart(crear_grafica_estatica(df_filtrado.index, df_filtrado['temperatura_ambiente'], "#C0392B"), use_container_width=True, config=config_estatica)
         with g2:
-            st.markdown("<p style='font-size: 18px; font-weight: 700; margin-bottom: 2px;'>Humedad relativa (%)</p>", unsafe_allow_html=True)
+            st.markdown("<p style='font-size: 18px; font-weight: 500; margin-bottom: 2px;'>Humedad relativa (%)</p>", unsafe_allow_html=True)
             st.plotly_chart(crear_grafica_estatica(df_filtrado.index, df_filtrado['humedad_ambiente'], "#0E4D7A"), use_container_width=True, config=config_estatica)
 
         g3, g4 = st.columns(2)
         with g3:
-            st.markdown("<p style='font-size: 18px; font-weight: 700; margin-bottom: 2px;'>VPD (kPa)</p>", unsafe_allow_html=True)
+            st.markdown("<p style='font-size: 18px; font-weight: 500; margin-bottom: 2px;'>VPD (kPa)</p>", unsafe_allow_html=True)
             st.plotly_chart(crear_grafica_estatica(df_filtrado.index, df_filtrado['vpd'], "#4A154B"), use_container_width=True, config=config_estatica)
         with g4:
-            st.markdown("<p style='font-size: 18px; font-weight: 700; margin-bottom: 2px;'>Iluminación (luxes)</p>", unsafe_allow_html=True)
+            st.markdown("<p style='font-size: 18px; font-weight: 500; margin-bottom: 2px;'>Iluminación (luxes)</p>", unsafe_allow_html=True)
             st.plotly_chart(crear_grafica_estatica(df_filtrado.index, df_filtrado['luxes'], "#8A6508"), use_container_width=True, config=config_estatica)
 
         g5, g6 = st.columns(2)
         with g5:
-            st.markdown("<p style='font-size: 18px; font-weight: 700; margin-bottom: 2px;'>Humedad promedio del suelo (%)</p>", unsafe_allow_html=True)
+            st.markdown("<p style='font-size: 18px; font-weight: 500; margin-bottom: 2px;'>Humedad promedio del suelo (%)</p>", unsafe_allow_html=True)
             st.plotly_chart(crear_grafica_estatica(df_filtrado.index, df_filtrado['suelo_promedio'], "#0B381C"), use_container_width=True, config=config_estatica)
         with g6:
-            st.markdown("<p style='font-size: 18px; font-weight: 700; margin-bottom: 2px;'>Conductancia promedio (µS)</p>", unsafe_allow_html=True)
+            st.markdown("<p style='font-size: 18px; font-weight: 500; margin-bottom: 2px;'>Conductancia promedio (µS)</p>", unsafe_allow_html=True)
             st.plotly_chart(crear_grafica_estatica(df_filtrado.index, df_filtrado['c_promedio'], "#117A65"), use_container_width=True, config=config_estatica)
 
     with st.container(border=True):
@@ -617,18 +617,18 @@ if not df.empty:
 
         r1, r2 = st.columns(2)
         with r1:
-            st.markdown("<p style='font-size: 18px; font-weight: 700; margin-bottom: 2px;'>Presión barométrica (hPa)</p>", unsafe_allow_html=True)
+            st.markdown("<p style='font-size: 18px; font-weight: 500; margin-bottom: 2px;'>Presión barométrica (hPa)</p>", unsafe_allow_html=True)
             st.plotly_chart(crear_grafica_estatica(df_filtrado.index, df_filtrado['presion_sim'], "#263238"), use_container_width=True, config=config_estatica)
         with r2:
-            st.markdown("<p style='font-size: 18px; font-weight: 700; margin-bottom: 2px;'>Altitud relativa (msnm)</p>", unsafe_allow_html=True)
+            st.markdown("<p style='font-size: 18px; font-weight: 500; margin-bottom: 2px;'>Altitud relativa (msnm)</p>", unsafe_allow_html=True)
             st.plotly_chart(crear_grafica_estatica(df_filtrado.index, df_filtrado['altitud_sim'], "#196F3D"), use_container_width=True, config=config_estatica)
 
         r3, r4 = st.columns(2)
         with r3:
-            st.markdown("<p style='font-size: 18px; font-weight: 700; margin-bottom: 2px;'>Actividad de bomba (0 = OFF, 1 = ON)</p>", unsafe_allow_html=True)
+            st.markdown("<p style='font-size: 18px; font-weight: 500; margin-bottom: 2px;'>Actividad de bomba (0 = OFF, 1 = ON)</p>", unsafe_allow_html=True)
             st.plotly_chart(crear_grafica_estatica(df_filtrado.index, df_filtrado['bomba'], "#1E8449", modo_escalon=True), use_container_width=True, config=config_estatica)
         with r4:
-            st.markdown("<p style='font-size: 18px; font-weight: 700; margin-bottom: 2px;'>Actividad de ventiladores (0 = OFF, 1 = ON)</p>", unsafe_allow_html=True)
+            st.markdown("<p style='font-size: 18px; font-weight: 500; margin-bottom: 2px;'>Actividad de ventiladores (0 = OFF, 1 = ON)</p>", unsafe_allow_html=True)
             st.plotly_chart(crear_grafica_estatica(df_filtrado.index, df_filtrado['ventilador'], "#1F618D", modo_escalon=True), use_container_width=True, config=config_estatica)
 
     # =========================================================
