@@ -1,15 +1,7 @@
 [theme]
-# Verde orquídea/botánico para los botones y acentos
-primaryColor = "#1ed760"
-
-# Fondo general oscuro y profundo
-backgroundColor = "#0a1a12" 
-
-# Fondo secundario (para la barra lateral y tarjetas) ligeramente más claro
-secondaryBackgroundColor = "#132a1e" 
-
-# Texto en blanco hueso para contraste suave
-textColor = "#fafafa" 
-
-# Fuente moderna y limpia
+base = "light"
+primaryColor = "#21593F"
+backgroundColor = "#EEF5EE"
+secondaryBackgroundColor = "#BDD4C1"
+textColor = "#111111"
 font = "sans serif"
